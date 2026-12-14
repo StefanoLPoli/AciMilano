@@ -85,17 +85,17 @@ type ArchiveEntry = {
 };
 
 const navItems: { id: Page; label: string }[] = [
-  { id: "calendar", label: "Calendar" },
+  { id: "calendar", label: "Calendario" },
   { id: "news", label: "News" },
-  { id: "archive", label: "Archive" },
+  { id: "archive", label: "Archivio" },
   { id: "contest", label: "Contest" },
   { id: "shop", label: "Shop" },
 ];
 
 const levelInfo = {
   1: { name: "COMMON", type: "Common", claim: "BE PART OF IT.", color: "yellow" },
-  2: { name: "SPECIAL", type: "Special", claim: "GET CLOSER.", color: "red" },
-  3: { name: "EXCLUSIVE", type: "Exclusive", claim: "GO BEYOND.", color: "gold" },
+  2: { name: "SPECIAL", type: "Special", claim: "GET CLOSER.", color: "blue" },
+  3: { name: "EXCLUSIVE", type: "Exclusive", claim: "GO BEYOND.", color: "silver" },
 };
 
 type CalendarEvent = {
@@ -1102,11 +1102,11 @@ function Header({ page, go }: { page: Page; go: (p: Page) => void }) {
           </button>
         ))}
         <button className="mobile-join" onClick={() => go("membership")}>
-          JOIN
+          UNISCITI
         </button>
       </nav>
       <button className="header-cta" onClick={() => go("membership")}>
-        JOIN <Arrow />
+        UNISCITI <Arrow />
       </button>
       <button
         className={`menu ${open ? "active" : ""}`}
@@ -1165,91 +1165,125 @@ function Footer({ go }: { go: (p: Page) => void }) {
 }
 
 function Home({ go }: { go: (p: Page) => void }) {
-  const stories = [
-    {
-      title: "CULTURE.",
-      copy: "Design, fotografia e storie che definiscono l’immaginario automotive.",
-      image: cultureImage,
-    },
-    {
-      title: "EXPERIENCE.",
-      copy: "La pista, il garage e la strada vissuti da una prospettiva nuova.",
-      image: drivingImage,
-    },
-    {
-      title: "COMMUNITY.",
-      copy: "Persone diverse, unite dalla stessa energia.",
-      image: meetImage,
-    },
-  ];
-  const upcoming = [
-    { title: "Collectors Talk #01", date: "04.07.27", location: "MILANO", level: 2 },
-    { title: "Driving & Hot Lap", date: "11.09.27", location: "MONZA", level: 3 },
-    { title: "Motorbike Summer Meet", date: "19.06.27", location: "MILANO", level: 1 },
-  ];
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const upcomingEvents = [...events]
+    .filter((event) => new Date(`${event.end || event.start}T23:59:59`) >= today)
+    .sort((a, b) => a.start.localeCompare(b.start))
+    .slice(0, 3);
+  const featuredContests = contests.filter((contest) => contest.status === "OPEN").slice(0, 3);
+  const latestNews = [...initialNewsArticles]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 3);
+
+  const formatHomeNewsDate = (date: string) =>
+    new Intl.DateTimeFormat("it-IT", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    })
+      .format(new Date(`${date}T12:00:00`))
+      .toUpperCase();
 
   return (
-    <>
-      <section className="refined-home-hero">
-        <img src={homeCountachImage} alt="Countach at night" />
-        <div className="refined-hero-shade" />
-        <div className="refined-home-copy">
-          <h1>
-            ACI MILANO
-            <br />
-            JUNIOR <em>CLUB</em>
-          </h1>
-          <div>
-            <p>Una nuova generazione. Una nuova cultura automobilistica.</p>
-            <Button onClick={() => go("news")}>Discover GEN C</Button>
-          </div>
+    <div className="home-page">
+      <section className="home-intro">
+        <div className="home-intro-copy">
+          <span>ACI MILANO / GEN C</span>
+          <h1>ACI MILANO</h1>
+          <h2>La cultura automobilistica, in movimento.</h2>
+          <p>
+            Un punto d’incontro per chi vive l’automobile attraverso esperienze,
+            idee e nuove passioni.
+          </p>
         </div>
+        <img src={homeCountachImage} alt="Automobile sportiva nella notte" />
       </section>
 
-      <section className="refined-stories">
-        {stories.map((story, index) => (
-          <article className={index % 2 ? "reverse" : ""} key={story.title}>
-            <img src={story.image} alt="" />
+      <div className="home-content-sections">
+        <section className="home-content-section" aria-labelledby="home-events-title">
+          <div className="home-section-heading">
             <div>
-              <span>0{index + 1}</span>
-              <h2>{story.title}</h2>
-              <p>{story.copy}</p>
+              <span>01 / INCONTRI ED ESPERIENZE</span>
+              <h2 id="home-events-title">Prossimi eventi</h2>
             </div>
-          </article>
-        ))}
-      </section>
-
-      <section className="refined-upcoming">
-        <div>
-          <span>NEXT / GEN C</span>
-          <h2>UPCOMING.</h2>
-        </div>
-        <div className="refined-event-list">
-          {upcoming.map((event) => (
-            <button onClick={() => go("calendar")} key={event.title}>
-              <LevelTag level={event.level as Level} />
-              <h3>{event.title}</h3>
-              <span>{event.date}</span>
-              <span>{event.location}</span>
-              <Arrow />
+            <button className="home-view-all" onClick={() => go("calendar")}>
+              VAI AL CALENDARIO <Arrow />
             </button>
-          ))}
-        </div>
-        <Button variant="outline" onClick={() => go("calendar")}>
-          View calendar
-        </Button>
-      </section>
+          </div>
+          <div className="home-card-grid">
+            {upcomingEvents.map((event) => (
+              <button className="home-card" onClick={() => go("calendar")} key={event.title}>
+                <img src={event.image} alt="" />
+                <div className="home-card-copy">
+                  <span>{event.category.toUpperCase()} · {event.date}</span>
+                  <h3>{event.title}</h3>
+                  <p>{event.location}</p>
+                  <b>SCOPRI L’EVENTO <Arrow /></b>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
 
-      <section className="refined-join">
-        <span>GEN C / MILANO</span>
-        <h2>
-          DON'T JUST
-          <br />
-          WATCH IT. <em>LIVE IT.</em>
-        </h2>
-        <Button onClick={() => go("membership")}>Join GEN C</Button>
-      </section>
-    </>
+        <section className="home-content-section" aria-labelledby="home-contests-title">
+          <div className="home-section-heading">
+            <div>
+              <span>02 / IDEE E TALENTO</span>
+              <h2 id="home-contests-title">Contest aperti</h2>
+            </div>
+            <button className="home-view-all" onClick={() => go("contest")}>
+              VAI AI CONTEST <Arrow />
+            </button>
+          </div>
+          <div className="home-card-grid">
+            {featuredContests.map((contest) => (
+              <button className="home-card" onClick={() => go("contest")} key={contest.id}>
+                <img src={contest.image} alt="" />
+                <div className="home-card-copy">
+                  <span>{contest.category.toUpperCase()} · {contest.status}</span>
+                  <h3>{contest.title}</h3>
+                  <p>{contest.description}</p>
+                  <b>SCOPRI IL CONTEST <Arrow /></b>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="home-content-section" aria-labelledby="home-news-title">
+          <div className="home-section-heading">
+            <div>
+              <span>03 / STORIE E APPROFONDIMENTI</span>
+              <h2 id="home-news-title">News</h2>
+            </div>
+            <button className="home-view-all" onClick={() => go("news")}>
+              VAI ALLE NEWS <Arrow />
+            </button>
+          </div>
+          <div className="home-card-grid">
+            {latestNews.map((article) => (
+              <button className="home-card" onClick={() => go("news")} key={article.id}>
+                <img src={article.image} alt="" />
+                <div className="home-card-copy">
+                  <span>{article.category} · {formatHomeNewsDate(article.date)}</span>
+                  <h3>{article.title}</h3>
+                  <p>{article.excerpt}</p>
+                  <b>LEGGI LA NEWS <Arrow /></b>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="home-more-links" aria-label="Altre sezioni">
+          <span>ESPLORA ANCHE</span>
+          <button onClick={() => go("archive")}>Archivio <Arrow /></button>
+          <button onClick={() => go("shop")}>Shop <Arrow /></button>
+          <button onClick={() => go("membership")}>Membership <Arrow /></button>
+        </section>
+      </div>
+    </div>
   );
 }
 
@@ -1943,7 +1977,7 @@ function NewsPage() {
                       className="news-card-cta"
                       onClick={() => setSelectedArticle(article)}
                     >
-                      <span>LEGGI DI PIÙ</span>
+                      <span>CONTINUA A LEGGERE</span>
                       <Arrow />
                     </button>
                   </div>
@@ -2159,31 +2193,6 @@ function ExhibitionPage() {
           </label>
         </div>
       </section>
-
-      {query === "" && category === "All" && year === "All" && (
-        <section className="archive-featured">
-          <div className="archive-section-label">
-            <span>FROM THE ARCHIVE</span>
-            <b>SELECTED STORIES</b>
-          </div>
-          <div>
-            {archiveEntries
-              .filter((entry) => entry.featured)
-              .map((entry) => (
-                <button key={entry.id} onClick={() => setSelected(entry)}>
-                  <img src={entry.image} alt="" />
-                  <div>
-                    <span>
-                      {entry.category} / {formatArchiveDate(entry.date)}
-                    </span>
-                    <h3>{entry.title}</h3>
-                    <p>{entry.summary}</p>
-                  </div>
-                </button>
-              ))}
-          </div>
-        </section>
-      )}
 
       <section className="archive-index">
         {filteredEntries.length === 0 ? (
