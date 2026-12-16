@@ -13,6 +13,7 @@ import factoryImage from "@/imports/factory.jpg";
 import garageImage from "@/imports/garage.jpg";
 import guidedTourImage from "@/imports/visitaguidata.jpg";
 import homeCountachImage from "@/imports/home-countach-editorial.png";
+import logoImage from "@/imports/logobiancoorizz.png";
 import membershipHeroImage from "@/imports/membership-countach.png";
 import miniatureEventImage from "@/imports/miniature.jpg";
 import motorbikeImage from "@/imports/motociclette.jpg";
@@ -1061,7 +1062,7 @@ function Pin() {
 function Logo({ onClick }: { onClick: () => void }) {
   return (
     <button className="logo" onClick={onClick} aria-label="GEN C home">
-      GEN C
+      <img src={logoImage} alt="GEN C" />
     </button>
   );
 }
@@ -1189,8 +1190,8 @@ function Home({ go }: { go: (p: Page) => void }) {
     <div className="home-page">
       <section className="home-intro">
         <div className="home-intro-copy">
-          <span>ACI MILANO / GEN C</span>
-          <h1>ACI MILANO</h1>
+          <span>ACM Junior Circle / GEN C</span>
+          <h1>GENERAZIONE COUNTACH</h1>
           <h2>La cultura automobilistica, in movimento.</h2>
           <p>
             Un punto d’incontro per chi vive l’automobile attraverso esperienze,
