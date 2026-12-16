@@ -1411,7 +1411,7 @@ function CalendarPage() {
       <section className="archive-intro calendar-intro">
         <div>
           <span>GEN C / SEASON 2027</span>
-          <h1>THE CALENDAR.</h1>
+          <h1>THE CALENDAR</h1>
           <h2>EVERY EVENT. EVERY EXPERIENCE. ONE SEASON.</h2>
           <p>Explore the complete GEN C programme and find your next session with the crew.</p>
         </div>
@@ -1769,7 +1769,7 @@ function NewsPage() {
       <section className="archive-intro">
         <div>
           <span>GEN C / MAGAZINE</span>
-          <h1>THE NEWS.</h1>
+          <h1>THE NEWS</h1>
           <h2>AUTOMOTIVE CULTURE · MOTORSPORT · STORIES.</h2>
           <p>
             New cars, motorsport dispatches, design notes and updates from the GEN C community.
@@ -2150,7 +2150,7 @@ function ExhibitionPage() {
       <section className="archive-intro">
         <div>
           <span>GEN C / DIGITAL MEMORY</span>
-          <h1>THE ARCHIVE.</h1>
+          <h1>THE ARCHIVE</h1>
           <h2>EVERY SESSION. EVERY STORY. EVERY MOMENT.</h2>
           <p>Explore the moments, experiences and stories that define the GEN C community.</p>
         </div>
@@ -2376,7 +2376,7 @@ function ContestPage() {
         <section className="archive-intro">
           <div>
             <span>GEN C / OPEN CALLS</span>
-            <h1>THE CONTESTS.</h1>
+            <h1>THE CONTESTS</h1>
             <h2>YOUR VISION. YOUR GENERATION.</h2>
             <p>
               Gen C gives a voice to the next generation of creative minds across photography,
@@ -2623,7 +2623,7 @@ function ShopPage() {
           <section className="archive-intro">
             <div>
               <span>GEN C / OFFICIAL COLLECTION</span>
-              <h1>THE GARAGE.</h1>
+              <h1>THE GARAGE</h1>
               <h2>GEAR UP. REPRESENT THE CREW.</h2>
               <p>
                 Explore official apparel, pit-lane accessories, collectibles and limited concept
@@ -2964,7 +2964,7 @@ function MembershipPage() {
       <section className="archive-intro">
         <div>
           <span>GEN C / MEMBERSHIP</span>
-          <h1>THE MEMBERSHIP.</h1>
+          <h1>THE MEMBERSHIP</h1>
           <h2>JOIN THE GENERATION.</h2>
           <p>Three levels. One culture. Choose how close you want to get to the crew.</p>
         </div>
