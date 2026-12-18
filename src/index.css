@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..125,100..900;1,75..125,100..900&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -952,7 +951,9 @@
     margin: 0;
     background: var(--ink);
     color: var(--white);
-    font-family: "Archivo", Arial, sans-serif;
+    font-family: "Exo 2", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
   }
   button,
   input,
@@ -6407,19 +6408,6 @@ html {
   .garage-buy-row {
     flex-direction: column;
   }
-  /* Contest aligned with Archive & Calendar */
-  .contest-card-top-meta strong {
-    color: var(--yellow);
-    font-weight: 700;
-  }
-
-  .contest-aligned-card.status-coming-soon .contest-card-top-meta strong {
-    color: var(--blue);
-  }
-
-  .contest-aligned-card.status-closed .contest-card-top-meta strong {
-    color: #cfcfc9;
-  }
   /* Shop aligned with Archive & Calendar while preserving Garage cards */
   .shop-page-aligned {
     background: #0b0b0b;
@@ -7035,6 +7023,10 @@ html {
   letter-spacing: -0.07em;
 }
 
+.home-countach-title {
+  color: var(--blue);
+}
+
 .home-intro-copy h2 {
   margin: 0 0 22px;
   color: var(--yellow);
@@ -7502,4 +7494,50 @@ html {
 .news-aligned-card .news-card-cta svg {
   width: 18px;
   flex: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Exo 2", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.exo-2-regular {
+  font-family: "Exo 2", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.exo-2-blackitalic {
+  font-family: "Exo 2", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.exo-2-semibolditalics {
+  font-family: "Exo 2", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: italic;
+}
+
+.contest-aligned-card .contest-card-top-meta strong {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.contest-aligned-card.status-coming-soon .contest-card-top-meta strong {
+  color: var(--yellow);
+}
+
+.contest-aligned-card.status-closed .contest-card-top-meta strong {
+  color: #cfcfc9;
 }

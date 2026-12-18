@@ -6,6 +6,7 @@ import cinemaImage from "@/imports/cinema.jpg";
 import collectorsTalkImage from "@/imports/talks.jpg";
 import contestDesignImage from "@/imports/contest-design.png";
 import contestPhotographyImage from "@/imports/contest-photography.png";
+import contestPhotographyImage2 from "@/imports/photocontest.png";
 import cultureImage from "@/imports/culture-1.jpg";
 import designLabImage from "@/imports/designlab-1.jpg";
 import drivingImage from "@/imports/driving.jpg";
@@ -540,8 +541,8 @@ const archiveEntries: ArchiveEntry[] = [
     summary: "The community's view of contemporary automotive culture.",
     description:
       "A collective exhibition bringing together selected photography, graphic design and moving image from the GEN C Open Call.",
-    image: openCallImage,
-    gallery: [openCallImage, contestPhotographyImage, contestDesignImage],
+    image: contestPhotographyImage2,
+    gallery: [contestPhotographyImage2, openCallImage, contestDesignImage],
     featured: true,
   },
   {
@@ -662,7 +663,7 @@ const contests: Contest[] = [
     status: "OPEN",
     description:
       "Racconta l'energia della cultura automotive attraverso un'immagine capace di fermare il movimento.",
-    image: contestPhotographyImage,
+    image: contestPhotographyImage2,
   },
   {
     id: "next-gen-design",
@@ -1191,7 +1192,7 @@ function Home({ go }: { go: (p: Page) => void }) {
       <section className="home-intro">
         <div className="home-intro-copy">
           <span>ACM Junior Circle / GEN C</span>
-          <h1>GENERAZIONE COUNTACH</h1>
+          <h1>GENERAZIONE <span className="home-countach-title">COUNTACH</span></h1>
           <h2>La cultura automobilistica, in movimento.</h2>
           <p>
             Un punto d’incontro per chi vive l’automobile attraverso esperienze,
