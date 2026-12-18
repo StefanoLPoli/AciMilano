@@ -29,6 +29,7 @@ import shopApparelImage from "@/imports/shop-apparel.png";
 import shopCollectibleImage from "@/imports/shop-collectible.png";
 import shopCollectiblesDisplayImage from "@/imports/shop-collectibles-display.png";
 import shopGarageHeroImage from "@/imports/shop-garage-hero.png";
+import shopGarageHeroImage2 from "@/imports/shop.png";
 import simRacingImage from "@/imports/simracing.jpg";
 import talksImage from "@/imports/talks-1.jpg";
 import tessera1 from "@/imports/tessera1.png";
@@ -2627,14 +2628,14 @@ function ShopPage() {
           <section className="archive-intro">
             <div>
               <span>GEN C / OFFICIAL COLLECTION</span>
-              <h1>THE GARAGE</h1>
+              <h1>SHOP</h1>
               <h2>GEAR UP. REPRESENT THE CREW.</h2>
               <p>
                 Explore official apparel, pit-lane accessories, collectibles and limited concept
                 editions built around GEN C culture.
               </p>
             </div>
-            <img src={shopGarageHeroImage} alt="GEN C motorsport apparel in a dark pit garage" />
+            <img src={shopGarageHeroImage2} alt="GEN C motorsport apparel in a dark pit garage" />
           </section>
 
           <section className="archive-tools shop-tools-aligned" aria-label="Shop search and filters">
