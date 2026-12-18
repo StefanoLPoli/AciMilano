@@ -31,6 +31,9 @@ import shopCollectiblesDisplayImage from "@/imports/shop-collectibles-display.pn
 import shopGarageHeroImage from "@/imports/shop-garage-hero.png";
 import simRacingImage from "@/imports/simracing.jpg";
 import talksImage from "@/imports/talks-1.jpg";
+import tessera1 from "@/imports/tessera1.png";
+import tessera2 from "@/imports/tessera2.png";
+import tessera3 from "@/imports/tessera3.png";
 
 type Page = "home" | "calendar" | "news" | "archive" | "contest" | "shop" | "membership";
 type Level = 1 | 2 | 3;
@@ -2930,21 +2933,21 @@ function MembershipPage() {
     { image: string; name: string; claim: string; description: string; highlights: string[] }
   > = {
     1: {
-      image: meetImage,
+      image: tessera1,
       name: "LP400",
       claim: "BE PART OF IT.",
       description: "Community access, Common events and Sala Gen C.",
       highlights: ["Sala Gen C", "Common events", "Community"],
     },
     2: {
-      image: drivingImage,
+      image: tessera2,
       name: "QUATTROVALVOLE",
       claim: "GET CLOSER.",
       description: "Priority, Special events and closer access.",
       highlights: ["Special events", "Priority booking", "GEN C goods"],
     },
     3: {
-      image: membershipHeroImage,
+      image: tessera3,
       name: "ANNIVERSARY",
       claim: "GO BEYOND.",
       description: "Private experiences and limited opportunities.",
